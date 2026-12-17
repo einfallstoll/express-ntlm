@@ -3,12 +3,16 @@
   "version": "2.7.1",
   "description": "An express middleware to have simple NTLM-authentication.",
   "main": "index.js",
+  "files": [
+    "index.js",
+    "lib/"
+  ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --check index.js && for f in lib/*.js; do node --check \"$f\" || exit 1; done"
   },
   "repository": {
     "type": "git",
-    "url": "git://github.com/einfallstoll/express-ntlm"
+    "url": "git+https://github.com/einfallstoll/express-ntlm.git"
   },
   "keywords": [
     "express",
@@ -22,9 +26,6 @@
     "url": "https://github.com/einfallstoll/express-ntlm/issues"
   },
   "homepage": "https://github.com/einfallstoll/express-ntlm",
-  "devDependencies": {
-    "express": "^4.10.4"
-  },
   "dependencies": {
     "async": "^3.2.2",
     "underscore": "^1.7.0"
